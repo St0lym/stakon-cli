@@ -1,59 +1,72 @@
 <p align="center">
-  <code>STAKON / SOFTWARE / DESKTOP & CLI</code>
+  <img src="docs/assets/stakon-logo-transparent.png" alt="Stakon" width="128">
 </p>
 
-# STAKON CLI
+<p align="center">
+  <code>STAKON / REPOSITORIES / CLI</code>
+</p>
 
-**STAKON's Tauri desktop software and command-line tooling.**
+<h1 align="center">STAKON CLI</h1>
 
-`stakon-cli` is intended to own the desktop and command-line software layer of STAKON: the Tauri application shell, CLI surface, and the software-side integration required to launch, configure, and operate the wider ecosystem.
-
-It is the software/runtime boundary—not the owner of the Board's user-facing interface.
-
-## Responsibilities
-
-This repository owns the desktop and command-line software:
-
-- **Tauri application** — desktop shell, native host integration, application lifecycle, and packaging.
-- **CLI** — command structure, arguments, configuration, output contracts, and process exit behavior.
-- **Software lifecycle** — installation, startup, shutdown, updates, and local integration where these belong to the desktop/CLI product.
-- **Runtime integration** — the software-side coordination needed to connect or launch STAKON components.
-- **Dashboard support** — desktop/CLI-side hosting, launching, or integration responsibilities when required by the software.
-
-The word *dashboard* here refers to software-side support and integration. The Board/dashboard interface itself is owned by `stakon-board`.
-
-## Ownership boundaries
-
-| Responsibility | Canonical repository |
-| :--- | :--- |
-| Tauri desktop application, CLI, and software-side dashboard integration | `stakon-cli` |
-| Board/dashboard user interface and Board-specific workflows | [`stakon-board`](https://github.com/St0lym/stakon-board) |
-| General website and non-Board web interfaces | [`stakon-website`](https://github.com/St0lym/stakon-website) |
-| Shared database code and schemas, excluding Board | [`stakon-database`](https://github.com/St0lym/stakon-database) |
-| Ecosystem organization and repository boundaries | [`stakon-official`](https://github.com/St0lym/stakon-official) |
-
-The desktop application may integrate with the website, Board, and shared services, but integration does not transfer ownership of their source code or data contracts.
-
-## Contracts and implementation truth
-
-The current repository contents do not establish a Tauri version, supported operating systems, CLI command grammar, IPC protocol, local service topology, package manager, installer format, or release process.
-
-These contracts must be documented and verified against the actual implementation before being presented as supported behavior.
-
-## Current repository state
-
-This repository currently contains its initial README only. No Tauri application, CLI implementation, runtime supervisor, build configuration, tests, or release workflow has been published here yet.
-
-This README defines the intended software boundary; it is not evidence that the desktop application or CLI is already implemented.
-
-## Related STAKON repositories
-
-- [STAKON Official — ecosystem organization](https://github.com/St0lym/stakon-official)
-- [STAKON Website — general web interfaces](https://github.com/St0lym/stakon-website)
-- [STAKON Database — shared database and schemas](https://github.com/St0lym/stakon-database)
-- [STAKON Board — dashboard interface](https://github.com/St0lym/stakon-board)
-- [STK Architecture Knowledge — cross-project standards](https://github.com/St0lym/stk-architecture-knowledge)
+<p align="center">
+  <b>The official STAKON repository for Tauri software, CLI, and dashboard software.</b>
+</p>
 
 ---
 
-**Built with ❤️ by STAKON**
+## Purpose
+
+`stakon-cli` is the designated repository for the STAKON Tauri software, command-line interface, and dashboard software.
+
+This repository owns the software scope expressed by those three responsibilities. The exact internal project composition and the contracts between its parts must be established from the implementation; this README does not invent a module tree or runtime architecture.
+
+## Boundary with STAKON Board
+
+The dashboard / Board interface has a separate repository: [`stakon-board`](https://github.com/St0lym/stakon-board).
+
+The distinction recorded here is the one designated for the ecosystem:
+
+- `stakon-cli` — Tauri software, CLI, and dashboard software;
+- `stakon-board` — dashboard / Board interface.
+
+The exact boundary between dashboard software and the Board interface has not yet been specified in this repository. No IPC protocol, API contract, process model, hosting arrangement, or deployment relationship is implied.
+
+## Technical decisions not established here
+
+The current repository contents do not establish:
+
+- Tauri version or application architecture;
+- implementation languages or runtime versions;
+- supported operating systems and target architectures;
+- CLI command names, arguments, or output contracts;
+- desktop packaging, installation, or update mechanisms;
+- dashboard software boundaries or its integration contract with Board;
+- build, test, release, or distribution commands.
+
+These details must be taken from actual code and explicit decisions, not inferred from the repository name.
+
+## Current repository contents
+
+At this revision, the repository contains this README and the STAKON logo asset used by the README header.
+
+No Tauri application source, CLI implementation, dashboard software, package manifest, build configuration, test suite, or release workflow is present in this repository yet. No install or run command is implied.
+
+## Standards and ownership
+
+- The [STAKON repository map](https://github.com/St0lym/stakon-official) records the declared boundary between this repository and the Board interface.
+- The [STK Architecture Knowledge](https://github.com/St0lym/stk-architecture-knowledge) repository owns the shared Stakon repository, engineering, GitHub, convergence, and Markdown standards.
+
+## Related repositories
+
+- [STAKON Official](https://github.com/St0lym/stakon-official)
+- [STAKON Board](https://github.com/St0lym/stakon-board)
+- [STAKON Website](https://github.com/St0lym/stakon-website)
+- [STAKON Database](https://github.com/St0lym/stakon-database)
+- [STK Architecture Knowledge](https://github.com/St0lym/stk-architecture-knowledge)
+
+---
+
+<p align="center">
+  <b>STAKON</b><br>
+  <sub>Tauri software, CLI, and dashboard software.</sub>
+</p>
